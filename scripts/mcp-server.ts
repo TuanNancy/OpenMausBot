@@ -118,7 +118,7 @@ export async function resolveBaseUrl(): Promise<string> {
 
 export async function request(path: string, options: RequestInit = {}, baseUrl?: string) {
   const target = baseUrl ? validateBaseUrl(baseUrl) : await resolveBaseUrl();
-  return fetchJson(`${target}${path}`, options);
+  try { return await fetchJson(`${target}${path}`, options); } catch (error) { if (!baseUrl && !(error instanceof OpenMausBotApiError)) discoveredBaseUrl = undefined; throw error; }
 }
 
 export interface McpToolDefinition {
